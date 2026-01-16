@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Minimalist Palette (Zinc-like) */
+    --bg-page: #09090b;
+    /* Very dark grey, almost black */
+    --bg-card: #18181b;
+    /* Slightly lighter */
+    --border-color: #27272a;
+    /* Subtle border */
+
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+
+    /* Accents - Minimal usage */
+    --primary: #fafafa;
+    /* White/Off-white for high contrast actions */
+    --primary-inv: #09090b;
+    /* Text on primary */
+
+    --accent-blue: #3b82f6;
+    /* For links or focus states only */
+    --gold: #eab308;
+    /* Prize text */
+
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Minimalist Card/Screen */
+.glass-panel {
+    /* "glass-panel" class kept for HTML compatibility, but style is now solid */
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* No blur, no transparency clutter */
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 30px;
+    width: 100%;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Typography */
+h1,
+h2 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 0.5em;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Form Elements */
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--text-muted);
+    /* Gentle focus */
+}
+
+.form-input::placeholder {
+    color: #52525b;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: var(--primary-inv);
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:not(:disabled):hover {
+    opacity: 0.9;
+}
+
+.btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: var(--border-color);
+    color: var(--text-muted);
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    /* Keep WA brand color but maybe flatter? */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Terms Checkbox */
+.checkbox-container {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    align-items: start;
+}
+
+.checkbox-container input {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    border: 1px solid var(--border-color);
+}
+
+/* Wheel */
+.wheel-container {
+    position: relative;
+    width: 100%;
+    border-radius: 50%;
+    /* Subtle container border/shadow instead of glow */
+    border: 4px solid var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border-color);
+    margin: 20px 0;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wheel-outer {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 5s cubic-bezier(0.2, 0, 0, 1);
+}
+
+canvas#wheel-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.wheel-marker {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid var(--text-main);
+    z-index: 20;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: var(--text-main);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Result */
+.prize-text {
+    font-size: 1.25rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 20px 0;
+    border: 1px dashed var(--border-color);
+    padding: 20px;
+    border-radius: var(--radius);
+    width: 100%;
+}
+
+/* Feedback Section */
+.feedback-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.feedback-card {
+    background: var(--bg-page);
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.feedback-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.feedback-content strong {
+    display: block;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.feedback-content small {
+    color: var(--gold);
+    font-size: 0.75rem;
+}
+
+.feedback-content p {
+    margin: 4px 0 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

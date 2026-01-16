@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta Smart - Ganhe Prêmios</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons (as simple SVGs or script if preferable, using simple SVG in HTML for speed) -->
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- STEP 1: Terms of Service -->
+        <div id="screen-terms" class="glass-panel screen active">
+            <h2>📜 Termos de Uso</h2>
+            <p>
+                Bem-vindo à <strong>Roleta Smart</strong>! Antes de participar, você precisa estar ciente e concordar
+                com nossos termos.
+            </p>
+            <div class="terms-box">
+                <p>1. A <strong>Roleta Smart</strong> oferece prêmios promocionais para impulsionar seu negócio.</p>
+                <p>2. <strong>IMPORTANTE:</strong> Caso ganhe serviços como criação de sites ou apps, nós nos
+                    responsabilizamos totalmente pelos custos de <strong>MÃO DE OBRA</strong> de desenvolvimento.</p>
+                <p>3. Custos de terceiros, como hospedagem, domínio, contas de anúncios (Google/Meta), e infraestrutura
+                    não estão inclusos e são de responsabilidade do ganhador.</p>
+            </div>
+
+            <label class="checkbox-container">
+                <input type="checkbox" id="terms-checkbox">
+                <span>Li e aceito os termos acima.</span>
+            </label>
+
+            <button id="btn-to-form" class="btn-primary" disabled>Continuar</button>
+        </div>
+
+        <!-- STEP 2: Registration Form -->
+        <div id="screen-form" class="glass-panel screen">
+            <h2>🚀 Seus Dados</h2>
+            <p>Preencha para liberar seu giro!</p>
+
+            <form id="user-form">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="input-name" class="form-input" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF ou CNPJ</label>
+                    <input type="text" id="input-doc" class="form-input" placeholder="000.000.000-00" required>
+                </div>
+                <div class="form-group">
+                    <label>Nome da Empresa</label>
+                    <input type="text" id="input-company" class="form-input" placeholder="Sua empresa" required>
+                </div>
+                <div class="form-group">
+                    <label>Cargo</label>
+                    <input type="text" id="input-role" class="form-input" placeholder="Ex: Diretor, Gerente" required>
+                </div>
+                <div class="form-group">
+                    <label>Área de Atuação</label>
+                    <input type="text" id="input-area" class="form-input" placeholder="Ex: Varejo, Tecnologia" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Ir para Roleta</button>
+            </form>
+        </div>
+
+        <!-- STEP 3: The Wheel -->
+        <div id="screen-wheel" class="glass-panel screen">
+            <h2>🍀 Boa Sorte!</h2>
+            <p>Gire para ganhar um prêmio exclusivo.</p>
+
+            <div class="wheel-container">
+                <div class="wheel-marker"></div>
+                <div class="wheel-outer" id="wheel-element" style="transform: rotate(0deg);">
+                    <!-- Simplified CSS/Canvas Wheel Representation will be drawn here or CSS conic gradient -->
+                    <canvas id="wheel-canvas" width="400" height="400"></canvas>
+                </div>
+                <div class="wheel-center"></div>
+            </div>
+
+            <button id="btn-spin" class="btn-primary">GIRAR</button>
+
+            <!-- Social Proof / Feedback Section -->
+            <div class="feedback-section">
+                <!-- Static feedbacks matching the user image style -->
+                <div class="feedback-card">
+                    <div class="feedback-avatar">A</div>
+                    <div class="feedback-content">
+                        <strong>Ana Silva</strong>
+                        <small>⭐⭐⭐⭐⭐</small>
+                        <p>Eu girei e agora assino mensalmente. Serviço incrível!</p>
+                    </div>
+                </div>
+                <div class="feedback-card">
+                    <div class="feedback-avatar">C</div>
+                    <div class="feedback-content">
+                        <strong>Carlos Mendes</strong>
+                        <small>⭐⭐⭐⭐⭐</small>
+                        <p>Ganhei o tráfego pago e as vendas aumentaram muito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: Result -->
+        <div id="screen-result" class="glass-panel screen">
+            <h2>🎉 PARABÉNS!</h2>
+            <p>Você acabou de ganhar:</p>
+
+            <div id="result-display" class="prize-text">Prêmio aqui</div>
+
+            <p style="font-size: 0.9rem;">Para resgatar, clique abaixo e envie o resultado no WhatsApp oficial.</p>
+
+            <button id="btn-share" class="btn-primary btn-whatsapp">
+                <!-- Simple SVG WhatsApp Icon -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17.472 14.382C17.112 14.382 14.655 13.313 14.196 13.137C13.737 12.962 13.504 12.791 13.298 13.116C13.092 13.442 12.289 14.499 12.036 14.771C11.782 15.043 11.554 15.018 11.082 14.839C10.609 14.66 9.076 14.14 7.272 12.508C5.867 11.237 4.909 9.68 4.671 9.273C4.433 8.866 4.706 8.636 4.908 8.411C5.12 8.176 5.378 7.804 5.614 7.551C5.836 7.311 5.925 7.127 6.072 6.81C6.219 6.494 6.143 6.236 6.04 6.027C5.937 5.818 5.309 4.293 5.064 3.693C4.808 3.095 4.563 3.197 4.385 3.197C4.218 3.197 4.025 3.197 3.829 3.197C3.633 3.197 3.323 3.272 3.064 3.557C2.805 3.842 2.083 4.542 2.083 6.069C2.083 7.596 3.167 9.072 3.326 9.285C3.486 9.497 5.467 12.564 8.528 13.896C11.383 15.138 12.012 15.066 12.607 15.066C13.399 15.066 15.158 14.582 15.524 13.593C15.891 12.603 15.891 11.776 15.786 11.602C15.681 11.427 15.422 11.305 14.938 11.064H17.472V14.382ZM12.003 0C5.394 0 0.013 5.38 0.013 11.989C0.013 14.07 0.553 16.096 1.587 17.88L0.012 24L6.162 22.376C7.947 23.36 9.947 23.877 11.996 23.877H12.003C18.612 23.877 23.993 18.497 23.993 11.888C23.993 8.706 22.766 5.719 20.528 3.472C18.29 1.226 15.297 0 12.003 0Z" />
+                </svg>
+                Compartilhar e Resgatar
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Audio Element -->
+    <!-- Using a simple online beep or click sound if possible, or generating via Web Audio API in script.js for better reliability without external assets -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
